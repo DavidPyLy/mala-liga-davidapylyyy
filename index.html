@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Mała Liga DavidaPyLy</title>
+
+<style>
+body{
+margin:0;
+background:#0b0f1a;
+color:#e5e7eb;
+font-family:Arial;
+text-align:center;
+}
+
+.start{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.start img{
+width:220px;
+margin-bottom:20px;
+}
+
+.start button{
+padding:14px 30px;
+font-size:20px;
+border:none;
+border-radius:10px;
+background:#22c55e;
+cursor:pointer;
+}
+
+.main{
+display:none;
+padding:30px;
+}
+
+h1{
+color:#22c55e;
+}
+
+select,button{
+padding:10px;
+margin:8px;
+border-radius:8px;
+border:none;
+font-size:16px;
+}
+
+button{
+background:#22c55e;
+color:#02130a;
+cursor:pointer;
+}
+
+.card{
+background:#111827;
+border-radius:12px;
+padding:12px;
+margin:8px;
+display:inline-block;
+width:230px;
+}
+
+.ban{
+margin-top:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="start" id="start">
+<img src="logo.png">
+<h1>Mała Liga DavidaPyLy</h1>
+<button onclick="startLiga()">WEJDŹ DO LIGI</button>
+</div>
+
+<div class="main" id="main">
+
+<h1>DBD Randomizer</h1>
+
+<label>Ilość drużyn</label><br>
+<select id="teams">
+<option>4</option>
+<option>6</option>
+<option>8</option>
+<option>10</option>
+<option>12</option>
+<option>14</option>
+<option>16</option>
+</select>
+
+<br>
+<button onclick="generuj()">LOSOWANIE TURNIEJU</button>
+
+<br><br>
+
+<div id="wynik"></div>
+
+</div>
+
+<script>
+
+const killers=[
+"Trapper","Wraith","Hillbilly","Nurse","Shape","Hag","Doctor",
+"Huntress","Cannibal","Nightmare","Pig","Clown","Spirit",
+"Legion","Plague","Ghost Face","Demogorgon","Oni","Deathslinger",
+"Executioner","Blight","Twins","Trickster","Nemesis",
+"Cenobite","Artist","Onryo","Dredge","Mastermind",
+"Knight","Skull Merchant","Singularity","Xenomorph",
+"Chucky","Unknown"
+];
+
+const maps=[
+"MacMillan Estate","Autohaven Wreckers","Coldwind Farm",
+"Crotus Prenn","Haddonfield","Backwater Swamp",
+"Lerys Memorial","Red Forest","Springwood",
+"Gideon Meat Plant","Yamaoka Estate","Ormond",
+"Hawkins","Grave of Glenvale","Midwich",
+"RPD","Eyrie of Crows","Garden of Joy",
+"Shattered Square","Toba Landing",
+"Nostromo Wreckage","Greenville Square"
+];
+
+const addons=[
+"Brown","Yellow","Green","Purple","Iridescent"
+];
+
+function startLiga(){
+document.getElementById("start").style.display="none";
+document.getElementById("main").style.display="block";
+}
+
+function losuj(arr){
+return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function generuj(){
+
+let teams=parseInt(document.getElementById("teams").value);
+
+let html="";
+
+for(let i=1;i<=teams;i++){
+
+let killer=losuj(killers);
+let mapa=losuj(maps);
+let addon1=losuj(addons);
+let addon2=losuj(addons);
+
+html+=`
+<div class="card">
+<b>Drużyna ${i}</b><br>
+Killer: ${killer}<br>
+Mapa: ${mapa}<br>
+Dodatki: ${addon1} + ${addon2}<br>
+
+<div class="ban">
+Ban killera:<br>
+<select>
+${killers.map(k=>`<option>${k}</option>`).join("")}
+</select>
+</div>
+
+<div class="ban">
+Ban mapy:<br>
+<select>
+${maps.map(m=>`<option>${m}</option>`).join("")}
+</select>
+</div>
+
+</div>
+`;
+
+}
+
+document.getElementById("wynik").innerHTML=html;
+
+}
+
+</script>
+
+</body>
+</html>
